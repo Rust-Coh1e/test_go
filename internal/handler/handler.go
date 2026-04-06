@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"log"
 	"net/http"
 	"wallet_service/internal/model"
 
@@ -49,6 +50,7 @@ func (h *Handler) UpdateWallet(c *gin.Context) {
 	}
 
 	if err := h.service.UpdateBalance(c.Request.Context(), op); err != nil {
+		log.Printf("UpdateBalance error: %v", err)
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}

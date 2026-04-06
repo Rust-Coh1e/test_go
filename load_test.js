@@ -11,7 +11,7 @@ export const options = {
             timeUnit: '1s',
             duration: '30s',
             preAllocatedVUs: 100,
-            maxVUs: 500,
+            maxVUs: 1000,
         },
     },
 };
